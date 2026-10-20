@@ -11,7 +11,7 @@ them at that resolution.
 
 Author: [Neel Shah](https://github.com/neeljshah) ([neeljshah22@gmail.com](mailto:neeljshah22@gmail.com))
 -- distilled from the tracker in a broadcast-sports computer-vision system
-([CourtVision](https://github.com/neeljshah)), rebuilt here standalone on a
+([CourtVision](https://github.com/neeljshah/court-vision)), rebuilt here standalone on a
 synthetic domain so the tracking math stands on its own, with no
 sports/video dependency.
 
