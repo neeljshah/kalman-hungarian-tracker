@@ -126,10 +126,13 @@ class MultiObjectTracker:
                 w = self.appearance_weight
                 cost[ti, di] = (1 - w) * iou_cost + w * app_cost
 
-        # 3. Hungarian (or greedy) assignment, gated
+        # 3. Hungarian (or greedy) assignment, gated: mask over-gate pairs before
+        # solving so they cannot displace feasible matches, then drop any leftovers.
         matched_t: set[int] = set()
         matched_d: set[int] = set()
-        for ti, di in hungarian_assign(cost):
+        big = (cost.size + 1) * (float(np.max(np.abs(cost))) + 1.0) if cost.size else 0.0
+        solver_cost = np.where(cost <= self.cost_gate, cost, big)
+        for ti, di in hungarian_assign(solver_cost):
             if cost[ti, di] <= self.cost_gate:
                 matched_t.add(ti)
                 matched_d.add(di)
